@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advaitha Reddy's Dental Hospital | Excellence in Dentistry</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- VARIABLES & RESET --- */
+        :root {
+            --bg-body: #050505;
+            --bg-surface: #0f1014;
+            --bg-surface-2: #18191f;
+            --primary: #FF5E00; /* Premium Orange */
+            --primary-gradient: linear-gradient(135deg, #FF5E00 0%, #FF9E00 100%);
+            --text-white: #ffffff;
+            --text-muted: #a0a0a0;
+            --border-color: rgba(255, 255, 255, 0.08);
+            --glass: rgba(255, 255, 255, 0.03);
+            --shadow: 0 20px 40px rgba(0,0,0,0.4);
+            --transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; outline: none; }
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-white);
+            font-weight: 700;
+        }
+
+        a { text-decoration: none; color: inherit; transition: var(--transition); }
+        ul { list-style: none; }
+        img { max-width: 100%; display: block; }
+
+        /* --- UTILITIES --- */
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 24px; }
+        .section-padding { padding: 120px 0; }
+        
+        .text-gradient {
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 80px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .section-header h2 { font-size: 3rem; margin-bottom: 15px; line-height: 1.2; }
+        .section-header p { color: var(--text-muted); font-size: 1.1rem; }
+        .section-header .divider {
+            width: 60px; height: 3px; background: var(--primary); margin: 20px auto 0; border-radius: 2px;
+        }
+
+        /* --- BUTTONS --- */
+        .btn {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 16px 36px; border-radius: 50px; font-weight: 600; font-size: 1rem;
+            cursor: pointer; border: none; position: relative; overflow: hidden; z-index: 1;
+            transition: var(--transition);
+        }
+
+        .btn-primary {
+            background: var(--primary-gradient);
+            color: #fff;
+            box-shadow: 0 10px 25px rgba(255, 94, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(255, 94, 0, 0.4);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid rgba(255,255,255,0.2);
+            color: #fff;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            background: rgba(255, 94, 0, 0.1);
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed; top: 0; left: 0; width: 100%; z-index: 1000;
+            transition: var(--transition);
+            padding: 25px 0;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            background: rgba(5, 5, 5, 0.85);
+            backdrop-filter: blur(15px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .nav-inner {
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif; font-size: 1.6rem; font-weight: 700;
+            display: flex; align-items: center; gap: 10px;
+        }
+
+        .nav-menu { display: flex; gap: 40px; align-items: center; }
+        
+        .nav-link {
+            font-size: 0.95rem; font-weight: 500; color: rgba(255,255,255,0.7);
+            position: relative;
+        }
+
+        .nav-link:hover, .nav-link.active { color: #fff; }
+        
+        .nav-link::after {
+            content: ''; position: absolute; bottom: -5px; left: 0; width: 0; height: 2px;
+            background: var(--primary); transition: var(--transition);
+        }
+        
+        .nav-link:hover::after { width: 100%; }
+
+        .hamburger { display: none; font-size: 1.5rem; color: #fff; background: none; border: none; cursor: pointer; }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            position: relative; min-height: 100vh; display: flex; align-items: center;
+            padding-top: 100px; overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('hero.webp') no-repeat center center/cover;
+            z-index: -2; filter: brightness(0.4);
+        }
+
+        .hero-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(90deg, #050505 0%, rgba(5,5,5,0.8) 50%, rgba(5,5,5,0.2) 100%);
+            z-index: -1;
+        }
+
+        .hero-content {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4.5rem; line-height: 1.1; margin-bottom: 25px;
+        }
+
+        .hero-text p {
+            font-size: 1.2rem; color: var(--text-muted); margin-bottom: 40px; max-width: 550px;
+        }
+
+        .hero-stats {
+            display: flex; gap: 40px; margin-top: 50px; border-top: 1px solid var(--border-color); padding-top: 30px;
+        }
+
+        .stat-item h4 { font-size: 2.5rem; color: var(--primary); margin-bottom: 5px; font-family: 'Outfit', sans-serif; }
+        .stat-item span { font-size: 0.9rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+
+        .hero-image {
+            position: relative;
+        }
+
+        .hero-img-box {
+            border-radius: 20px; overflow: hidden; box-shadow: var(--shadow);
+            border: 1px solid var(--border-color); transform: perspective(1000px) rotateY(-5deg);
+            transition: var(--transition);
+        }
+        
+        .hero-img-box:hover { transform: perspective(1000px) rotateY(0deg); }
+
+        /* --- ABOUT --- */
+        .about-section { background-color: var(--bg-surface); }
+        .about-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+        }
+        
+        .about-img-group {
+            position: relative;
+        }
+
+        .about-img-main {
+            border-radius: 15px; width: 90%; position: relative; z-index: 2;
+        }
+
+        .about-img-float {
+            position: absolute; bottom: -30px; right: 0; width: 60%;
+            border-radius: 15px; border: 5px solid var(--bg-surface); z-index: 3;
+            box-shadow: var(--shadow);
+        }
+
+        .check-list li {
+            margin-bottom: 15px; display: flex; align-items: center; gap: 15px;
+            font-size: 1.05rem; color: #d0d0d0;
+        }
+
+        .check-list i {
+            color: var(--primary); background: rgba(255, 94, 0, 0.1);
+            width: 30px; height: 30px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 0.8rem;
+        }
+
+        /* --- TREATMENTS --- */
+        .treatments-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px;
+        }
+
+        .treatment-card {
+            background: var(--bg-surface-2); padding: 40px 30px; border-radius: 20px;
+            border: 1px solid var(--border-color); transition: var(--transition);
+            position: relative; overflow: hidden;
+        }
+
+        .treatment-card:hover {
+            transform: translateY(-10px);
+            border-color: rgba(255, 94, 0, 0.3);
+            background: linear-gradient(180deg, var(--bg-surface-2) 0%, rgba(255, 94, 0, 0.05) 100%);
+        }
+
+        .icon-box {
+            width: 70px; height: 70px; background: var(--bg-surface); border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.8rem; color: var(--primary); margin-bottom: 25px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border: 1px solid var(--border-color);
+        }
+
+        .treatment-card h3 { margin-bottom: 15px; font-size: 1.4rem; }
+        .treatment-card p { color: var(--text-muted); margin-bottom: 25px; font-size: 0.95rem; }
+        
+        .card-link {
+            color: var(--primary); font-weight: 600; display: flex; align-items: center; gap: 5px;
+        }
+        
+        .card-link i { transition: 0.3s; }
+        .treatment-card:hover .card-link i { transform: translateX(5px); }
+
+        /* --- WHY CHOOSE US --- */
+        .why-choose { background: linear-gradient(rgba(5,5,5,0.9), rgba(5,5,5,0.9)), url('why_choose.webp') fixed center/cover; }
+        
+        .features-wrapper {
+            display: flex; flex-wrap: wrap; justify-content: center; gap: 40px;
+        }
+
+        .feature-box {
+            flex: 1 1 300px; text-align: center; padding: 40px 20px;
+            background: rgba(255,255,255,0.03); backdrop-filter: blur(5px);
+            border-radius: 15px; border: 1px solid var(--border-color);
+            transition: var(--transition);
+        }
+
+        .feature-box:hover { background: rgba(255,255,255,0.06); transform: translateY(-5px); }
+        
+        .feature-icon {
+            font-size: 3rem; color: var(--primary); margin-bottom: 20px;
+        }
+
+        /* --- GALLERY --- */
+        .gallery-grid {
+            display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+        }
+        
+        .gallery-item {
+            height: 300px; border-radius: 10px; overflow: hidden; position: relative; cursor: pointer;
+        }
+        
+        .gallery-item img {
+            width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease;
+        }
+        
+        .gallery-item:hover img { transform: scale(1.1); }
+        
+        .gallery-overlay {
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(255, 94, 0, 0.7); display: flex; align-items: center; justify-content: center;
+            opacity: 0; transition: 0.3s;
+        }
+        
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i { font-size: 2rem; color: #fff; transform: scale(0); transition: 0.3s 0.1s; }
+        .gallery-item:hover .gallery-overlay i { transform: scale(1); }
+
+        /* --- FAQ --- */
+        .faq-section { background-color: var(--bg-surface); }
+        
+        .faq-item {
+            background: var(--bg-surface-2); border-radius: 10px; margin-bottom: 15px;
+            border: 1px solid var(--border-color); overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 25px; cursor: pointer; display: flex; justify-content: space-between; align-items: center;
+            font-weight: 600; font-size: 1.1rem; transition: 0.3s;
+        }
+
+        .faq-question:hover { color: var(--primary); }
+        
+        .faq-answer {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+            background: rgba(0,0,0,0.2); color: var(--text-muted);
+        }
+        
+        .faq-answer p { padding: 0 25px 25px; }
+        
+        .faq-item.active .faq-answer { max-height: 200px; }
+        .faq-item.active .faq-question i { transform: rotate(180deg); }
+
+        /* --- CONTACT & MAP --- */
+        .contact-container {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0; border-radius: 20px; overflow: hidden;
+            box-shadow: var(--shadow); background: var(--bg-surface-2);
+        }
+
+        .contact-info { padding: 60px; }
+        
+        .info-row {
+            display: flex; gap: 20px; margin-bottom: 30px;
+        }
+        
+        .info-icon {
+            width: 50px; height: 50px; background: rgba(255, 94, 0, 0.1); color: var(--primary);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+
+        .form-group { margin-bottom: 20px; }
+        .form-control {
+            width: 100%; padding: 15px; background: var(--bg-surface); border: 1px solid var(--border-color);
+            border-radius: 8px; color: #fff; font-family: inherit; transition: 0.3s;
+        }
+        .form-control:focus { border-color: var(--primary); }
+
+        .map-wrapper {
+            height: 100%; min-height: 500px;
+        }
+        
+        .map-wrapper iframe {
+            width: 100%; height: 100%; border: 0; filter: grayscale(100%) invert(92%) contrast(83%);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: #000; border-top: 1px solid var(--border-color); padding: 80px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 60px; margin-bottom: 60px;
+        }
+
+        .footer-about p { color: var(--text-muted); margin: 20px 0; }
+        
+        .footer-links h4 { margin-bottom: 25px; color: #fff; font-family: 'Outfit', sans-serif; font-size: 1.1rem; }
+        .footer-links ul li { margin-bottom: 12px; }
+        .footer-links a { color: var(--text-muted); }
+        .footer-links a:hover { color: var(--primary); padding-left: 5px; }
+
+        .copyright {
+            text-align: center; border-top: 1px solid var(--border-color); padding-top: 30px;
+            color: #666; font-size: 0.9rem;
+        }
+
+        /* --- FLOATING --- */
+        .floating-action {
+            position: fixed; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 15px; z-index: 990;
+        }
+        
+        .fab {
+            width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            color: #fff; font-size: 1.5rem; box-shadow: 0 5px 15px rgba(0,0,0,0.3); transition: 0.3s;
+        }
+
+        #buttons{
+            justify-content: left !important;
+        }
+        
+        .fab.whatsapp { background: #25D366; }
+        .fab.enquiry { background: var(--primary); }
+
+        /* --- MOBILE MENU --- */
+        .mobile-menu {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: #050505; z-index: 2000; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: 0.4s;
+        }
+        
+        .mobile-menu.active { opacity: 1; pointer-events: all; }
+        
+        .mobile-link {
+            font-size: 2rem; font-family: 'Playfair Display', serif; color: #fff;
+            margin: 15px 0; cursor: pointer; transition: 0.3s;
+        }
+        
+        .mobile-link:hover { color: var(--primary); transform: translateX(10px); }
+        
+        .close-menu {
+            position: absolute; top: 30px; right: 30px; font-size: 2rem; color: #fff;
+            background: none; border: none; cursor: pointer;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 992px) {
+            .hero-content, .about-grid, .contact-container { grid-template-columns: 1fr; }
+            .hero-content { text-align: center; }
+            .hero-text p { margin: 0 auto 40px; }
+            .hero-stats { justify-content: center; }
+            .hero-img-box { margin-top: 50px; transform: none; max-width: 600px; margin-left: auto; margin-right: auto; }
+            .about-img-main { width: 100%; }
+            .about-img-float { display: none; }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+            .footer-grid { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu { display: none; }
+            .hamburger { display: block; }
+            .hero-text h1 { font-size: 3rem; }
+            .section-header h2 { font-size: 2.2rem; }
+            .contact-info { padding: 40px 20px; }
+            .map-wrapper { min-height: 300px; }
+            #buttons{
+            justify-content: center !important;
+        }
+        }
+
+        /* Animation Classes */
+        .reveal { opacity: 0; transform: translateY(30px); transition: 1s ease; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container nav-inner">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-tooth" style="color: var(--primary);"></i> 
+                Advaitha<span style="color: var(--primary);">Reddy</span>'s
+            </a>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#treatments" class="nav-link">Treatments</a></li>
+                    <li><a href="#gallery" class="nav-link">Gallery</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#contact" class="btn btn-primary" style="padding: 10px 25px; font-size: 0.9rem;">Book Now</a></li>
+                </ul>
+            </nav>
+            
+            <button class="hamburger" id="hamburger"><i class="fa-solid fa-bars"></i></button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+        <button class="close-menu" id="closeMenu">&times;</button>
+        <a href="#home" class="mobile-link">Home</a>
+        <a href="#about" class="mobile-link">About Us</a>
+        <a href="#treatments" class="mobile-link">Treatments</a>
+        <a href="#gallery" class="mobile-link">Gallery</a>
+        <a href="#contact" class="mobile-link">Contact</a>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        
+        <div class="container hero-content">
+            <div class="hero-text reveal">
+                <h1>Excellence in <br> <span class="text-gradient">Dental Care</span></h1>
+                <p>Experience world-class dentistry at Advaitha Reddy's Dental Hospital in Ameerpet. Where advanced technology meets compassionate care for your perfect smile.</p>
+                <div style="display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; @media(min-width:992px){justify-content: flex-start;}" id="buttons">
+                    <a href="#contact" class="btn btn-primary">Book Appointment</a>
+                    <a href="#treatments" class="btn btn-outline">Our Services</a>
+                </div>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h4>15+</h4>
+                        <span>Years Exp.</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>10k+</h4>
+                        <span>Happy Smiles</span>
+                    </div>
+                    <div class="stat-item">
+                        <h4>4.9</h4>
+                        <span>Rating</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="hero-image reveal">
+                <div class="hero-img-box">
+                    <img src="hero-front.webp" alt="Professional Dentist">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding about-section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-img-group reveal">
+                    <img src="about_us.webp" alt="Clinic Interior" class="about-img-main">
+                    <img src="about_us_1.webp" alt="Smile" class="about-img-float">
+                </div>
+                
+                <div class="about-text reveal">
+                    <div class="section-header" style="text-align: left; margin: 0;">
+                        <h2>We Care About <br> <span class="text-gradient">Your Smile</span></h2>
+                        <div class="divider" style="margin: 20px 0 30px;"></div>
+                    </div>
+                    <p style="color: var(--text-muted); margin-bottom: 25px;">
+                        Located in Srinivasa Nagar West, Ameerpet, Advaitha Reddy's Dental Hospital is a beacon of advanced dental care. We are dedicated to providing painless, aesthetic, and long-lasting dental solutions.
+                    </p>
+                    <p style="color: var(--text-muted); margin-bottom: 30px;">
+                        Our state-of-the-art facility is equipped with the latest technology, ensuring precision in every diagnosis and treatment.
+                    </p>
+                    
+                    <ul class="check-list">
+                        <li><i class="fa-solid fa-check"></i> Certified Dental Specialists</li>
+                        <li><i class="fa-solid fa-check"></i> Advanced Sterilization Protocols</li>
+                        <li><i class="fa-solid fa-check"></i> Painless Anesthesia Technology</li>
+                    </ul>
+                    
+                    <a href="#contact" class="btn btn-primary" style="margin-top: 30px;">More About Us</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Treatments Section -->
+    <section id="treatments" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Our Premium Treatments</h2>
+                <div class="divider"></div>
+                <p>Comprehensive dental solutions tailored to your unique needs.</p>
+            </div>
+            
+            <div class="treatments-grid">
+                <div class="treatment-card reveal">
+                    <div class="icon-box"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                    <h3>Cosmetic Dentistry</h3>
+                    <p>Smile designing, teeth whitening, and veneers to enhance your aesthetics.</p>
+                    <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="treatment-card reveal">
+                    <div class="icon-box"><i class="fa-solid fa-tooth"></i></div>
+                    <h3>Root Canal</h3>
+                    <p>Single-sitting, painless root canal treatments using advanced microscopy.</p>
+                    <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="treatment-card reveal">
+                    <div class="icon-box"><i class="fa-solid fa-gem"></i></div>
+                    <h3>Dental Implants</h3>
+                    <p>Permanent, natural-looking tooth replacement solutions.</p>
+                    <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="treatment-card reveal">
+                    <div class="icon-box"><i class="fa-solid fa-teeth-open"></i></div>
+                    <h3>Orthodontics</h3>
+                    <p>Traditional braces and clear aligners for perfect alignment.</p>
+                    <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="treatment-card reveal">
+                    <div class="icon-box"><i class="fa-solid fa-child"></i></div>
+                    <h3>Pediatric Dentistry</h3>
+                    <p>Gentle and friendly dental care for children of all ages.</p>
+                    <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                
+                <div class="treatment-card reveal">
+                    <div class="icon-box"><i class="fa-solid fa-notes-medical"></i></div>
+                    <h3>Oral Surgery</h3>
+                    <p>Complex extractions and jaw surgeries performed by experts.</p>
+                    <a href="#contact" class="card-link">Learn More <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section id="why-choose" class="section-padding why-choose">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 style="color: #fff;">Why Choose Us</h2>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="features-wrapper">
+                <div class="feature-box reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-microscope"></i></div>
+                    <h4>Modern Technology</h4>
+                    <p style="color: #ccc; margin-top: 10px;">Digital X-rays and 3D imaging for precise diagnosis.</p>
+                </div>
+                
+                <div class="feature-box reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-user-doctor"></i></div>
+                    <h4>Expert Team</h4>
+                    <p style="color: #ccc; margin-top: 10px;">Highly qualified specialists with global experience.</p>
+                </div>
+                
+                <div class="feature-box reveal">
+                    <div class="feature-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+                    <h4>Pain-Free Care</h4>
+                    <p style="color: #ccc; margin-top: 10px;">Comfort-focused anesthesia and anxiety management.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding" style="background-color: var(--bg-surface);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Clinic Gallery</h2>
+                <div class="divider"></div>
+                <p>Take a tour of our state-of-the-art facility.</p>
+            </div>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="hero.webp" alt="Reception">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="about_us.webp" alt="Equipment">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="why_choose.webp" alt="Waiting Area">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="about_us_1.webp" alt="Doctor">
+                    <div class="gallery-overlay"><i class="fa-solid fa-plus"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq" class="section-padding faq-section">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Frequently Asked Questions</h2>
+                <div class="divider"></div>
+            </div>
+            
+            <div style="max-width: 800px; margin: 0 auto;">
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        Do you accept emergency cases?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Yes, we prioritize dental emergencies. Please call us at 077026 18000 immediately, and we will schedule you for the earliest available slot.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        Is the root canal treatment painful?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>With modern anesthesia and advanced techniques, root canal treatments at our hospital are virtually painless. Most patients report feeling no more discomfort than a simple filling.</p>
+                    </div>
+                </div>
+                
+                <div class="faq-item reveal">
+                    <div class="faq-question">
+                        What are your payment options?
+                        <i class="fa-solid fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>We accept cash, cards, and all major UPI payment methods. We also offer EMI options for larger treatments like implants and aligners.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Map Section -->
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2>Get In Touch</h2>
+                <div class="divider"></div>
+            </div>
+            
+            <div class="contact-container reveal">
+                <div class="contact-info">
+                    <h3 style="margin-bottom: 30px;">Contact Details</h3>
+                    
+                    <div class="info-row">
+                        <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                        <div>
+                            <h4>Visit Us</h4>
+                            <p style="color: var(--text-muted);">Srinivasa Nagar West, Ameerpet, Hyderabad, Telangana</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                        <div>
+                            <h4>Call Us</h4>
+                            <p style="color: var(--text-muted);">077026 18000</p>
+                            <p style="color: var(--text-muted);">+91 98765 43210</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                        <div>
+                            <h4>Email Us</h4>
+                            <p style="color: var(--text-muted);">contact@advaithadental.com</p>
+                        </div>
+                    </div>
+                    
+                    <div class="info-row">
+                        <div class="info-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div>
+                            <h4>Opening Hours</h4>
+                            <p style="color: var(--text-muted);">Mon - Sat: 10:00 AM - 9:00 PM</p>
+                            <p style="color: var(--text-muted);">Sunday: Closed</p>
+                        </div>
+                    </div>
+
+                    <form style="margin-top: 30px;" onsubmit="event.preventDefault(); alert('Message Sent!');">
+                        <div class="form-group">
+                            <input type="text" class="form-control" placeholder="Your Name" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="tel" class="form-control" placeholder="Phone Number" required>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%;">Request Callback</button>
+                    </form>
+                </div>
+                
+                <div class="map-wrapper">
+                    <!-- Google Map Embed with Dark Filter -->
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3806.896638663464!2d78.4374!3d17.4386!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTfCsDI2JzE5LjAiTiA3OMKwMjYnMTQuNiJF!5e0!3m2!1sen!2sin!4v1600000000000!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="logo">
+                        <i class="fa-solid fa-tooth" style="color: var(--primary);"></i> 
+                        Advaitha<span style="color: var(--primary);">Reddy</span>'s
+                    </a>
+                    <p>Premier dental hospital in Hyderabad providing world-class dental treatments with a personal touch. Your smile is our priority.</p>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#about">About Us</a></li>
+                        <li><a href="#treatments">Treatments</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-links">
+                    <h4>Treatments</h4>
+                    <ul>
+                        <li><a href="#">Dental Implants</a></li>
+                        <li><a href="#">Cosmetic Dentistry</a></li>
+                        <li><a href="#">Root Canal</a></li>
+                        <li><a href="#">Orthodontics</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 Advaitha Reddy's Dental Hospital. All Rights Reserved.</p>
+                <p style="margin-top: 5px;">Designed by <a href="https://techyora.in/" target="_blank" style="color: var(--primary);">Techyora</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Action Buttons -->
+    <div class="floating-action">
+        <a href="https://wa.me/917702618000" target="_blank" class="fab whatsapp"><i class="fa-brands fa-whatsapp"></i></a>
+        <button onclick="document.querySelector('#contact form').scrollIntoView({behavior: 'smooth'})" class="fab enquiry"><i class="fa-solid fa-envelope"></i></button>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // Mobile Menu Logic
+        const hamburger = document.getElementById('hamburger');
+        const closeMenu = document.getElementById('closeMenu');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('active');
+            if(mobileMenu.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        hamburger.addEventListener('click', toggleMenu);
+        closeMenu.addEventListener('click', toggleMenu);
+        
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+
+        // Header Scroll Effect
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // FAQ Accordion Logic
+        const faqQuestions = document.querySelectorAll('.faq-question');
+        faqQuestions.forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentElement;
+                
+                // Close others
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    if (otherItem !== item) {
+                        otherItem.classList.remove('active');
+                    }
+                });
+                
+                // Toggle current
+                item.classList.toggle('active');
+            });
+        });
+
+        // Scroll Reveal Animation
+        window.addEventListener('scroll', reveal);
+        function reveal() {
+            var reveals = document.querySelectorAll('.reveal');
+            for (var i = 0; i < reveals.length; i++) {
+                var windowheight = window.innerHeight;
+                var revealtop = reveals[i].getBoundingClientRect().top;
+                var revealpoint = 150;
+                if (revealtop < windowheight - revealpoint) {
+                    reveals[i].classList.add('active');
+                }
+            }
+        }
+        reveal();
+    </script>
+</body>
+</html>
